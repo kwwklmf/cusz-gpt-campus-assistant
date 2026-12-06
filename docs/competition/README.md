@@ -1,14 +1,16 @@
-# CUSZ-GPT 校园问答助手
+# CUSZ-GPT · 校园问答与知识图谱
 
 **校园生活 · The Chinese University of Hong Kong, Shenzhen**
 
 一位新生想和同学订一间学习室。预约入口告诉她用什么账户登录，另一份规定才写明最少几人、能提前几天。CUSZ-GPT 帮港中大（深圳）师生和申请者把分散在校园网站上的规定查到一起，回答具体问题，并给出可以逐条核对的网页出处。
 
-[打开离线评审版](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) · [演示短片](./campus-demo.mp4) · [AI 协作日志](./AI_COLLABORATION.md) · [English](#english) · [本地复现 / Reproduce locally](#reproduce)
+[校园问答](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [知识图谱](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph) · [演示短片](./campus-demo.mp4) · [AI 协作日志](./AI_COLLABORATION.md) · [English](#english) · [本地复现 / Reproduce locally](#reproduce)
 
 ## 评委体验
 
-先看「问答实录」里的小组学习室案例，再打开「动手检索」。选择一道校历题，浏览器会用项目保存的 BGE-M3 向量给 18 篇样本网页重新排序；也可以输入「学习室」等关键词检索 22 篇资料的标题与摘要。完整系统还支持对新问题检索并生成带引用的回答。
+打开「知识图谱」，从「丘成桐班」点进「人工智能」或「数学科学」，再查看分别由哪所大学开设。也可从「永平书院」或暂定校历出发，探索活动和学期。演示节选了 27 个实体和 30 条关系，每条关系都有校方来源。
+
+在「校园问答」里查看小组学习室的问答记录，再打开「动手检索」。选择一道校历题，浏览器会用项目保存的 BGE-M3 向量给 18 篇样本网页重新排序；也可以输入「学习室」等关键词检索 22 篇资料的标题与摘要。完整系统还支持对新问题检索并生成带引用的回答。
 
 离线体验请解压完整材料包，然后用浏览器打开 `docs/competition/index.html`。
 
@@ -39,9 +41,11 @@
 
 ### Try it
 
-Start with the recorded group study room question, then open the second tab (动手检索). Choose a calendar question to rank 18 sample pages using the project's stored BGE-M3 vectors, or enter a keyword such as 学习室 (study room) to search the titles and summaries of 22 documents. The full model-backed workspace also retrieves evidence and generates cited answers to new questions.
+The Knowledge Graph is a second entry point. Follow either major from 丘成桐班 to the university that offers it, or start with a college or the tentative academic calendar. This selection contains 27 entities and 30 relationships backed by university sources.
 
-For offline use, extract the full submission package and open `docs/competition/index.html` in a browser. [Offline review edition](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) · [Demo video](./campus-demo.mp4) · [AI collaboration log](./AI_COLLABORATION.md)
+Start with the recorded group study room question, then open the retrieval tab (动手检索). Choose a calendar question to rank 18 sample pages using the project's stored BGE-M3 vectors, or enter a keyword such as 学习室 (study room) to search the titles and summaries of 22 documents. The full model-backed workspace also retrieves evidence and generates cited answers to new questions.
+
+For offline use, extract the full submission package and open `docs/competition/index.html` in a browser. [Campus Q&A](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [Knowledge graph](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph) · [Demo video](./campus-demo.mp4) · [AI collaboration log](./AI_COLLABORATION.md)
 
 | Ask | Check the evidence |
 | --- | --- |

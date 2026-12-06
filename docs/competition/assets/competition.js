@@ -82,14 +82,31 @@ for (const [index, entry] of cases.entries()) {
 }
 showCase(0);
 
-for (const tab of ["cases", "search"]) {
-  byId(tab + "-tab").addEventListener("click", () => {
-    for (const panel of ["cases", "search"]) {
-      byId(panel).hidden = panel !== tab;
-      byId(panel + "-tab").setAttribute("aria-pressed", String(panel === tab));
-    }
+const demoModes = {
+  qa: {panel: "cases", tab: "cases-tab"},
+  graph: {panel: "graph-panel", tab: "graph-tab"},
+  search: {panel: "search", tab: "search-tab"}
+};
+
+function showMode() {
+  const key = location.hash.slice(1).split("/")[0];
+  const active = Object.hasOwn(demoModes, key) ? key : "qa";
+  for (const [name, mode] of Object.entries(demoModes)) {
+    byId(mode.panel).hidden = active !== name;
+    byId(mode.tab).setAttribute("aria-pressed", String(active === name));
+  }
+  if (active === "graph") window.dispatchEvent(new Event("campus-graph-open"));
+}
+
+for (const [name, mode] of Object.entries(demoModes)) {
+  byId(mode.tab).addEventListener("click", () => {
+    if (byId(mode.tab).getAttribute("aria-pressed") === "true") return;
+    history.pushState(null, "", "#" + name);
+    showMode();
   });
 }
+window.addEventListener("hashchange", showMode);
+showMode();
 
 function decodeVectors(encoded) {
   const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));

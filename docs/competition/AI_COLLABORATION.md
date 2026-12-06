@@ -41,3 +41,7 @@ python3 -B -m unittest -v campus_rag.test_pipeline
 ```
 
 本次运行摘要为 `Ran 12 tests`、`OK`。
+
+## 为知识图谱保留独立入口
+
+团队指出，学生既会提出具体问题，也会从熟悉的项目开始探索相关实体。公开演示因此增加了与问答并列的知识图谱入口。AI 从已验证的 36 页试点图谱中选出 27 个实体、30 条关系，用六个校方网页核对关系说明。以丘成桐班为例，学生能沿“项目 → 主修 → 开设大学”连续探索，并打开学院原文核实两校分工。[知识图谱](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph) · [人工智能学院的课程介绍](https://sai.cuhk.edu.cn/page/259)

@@ -1,37 +1,42 @@
-# CUSZ-GPT 校园问答助手
+# CUSZ-GPT · 校园问答与知识图谱
 
-CUSZ-GPT 帮助香港中文大学（深圳）的学生查清校园里的具体问题。它从图书馆、教务处等部门的网站检索资料，把分散在不同页面的规定放进同一个回答里，并附上校方原文，方便核对。
+CUSZ-GPT 帮助香港中文大学（深圳）的学生用两种方式了解校园。有具体问题，可以在**校园问答**里查清办事条件和规则。对某个项目或书院感兴趣，可以在**知识图谱**里从一个名字出发，逐步探索相关的专业、机构和活动。两种方式都能回到校方原文核对。
 
-**[在线体验 · Try the demo](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/)**　·　[观看演示短片](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/campus-demo.mp4)　·　[English](#english)
+**[体验校园问答](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa)**　·　**[探索知识图谱](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)**　·　[问答演示短片](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/campus-demo.mp4)　·　[English](#english)
 
-[![学习室预约问答实录，画面中可见学生的问题、模型回答，以及分别说明账户和人数要求的两份图书馆原文。](docs/competition/assets/readme-preview.png)](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/)
+<a href="https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa"><img src="docs/competition/assets/readme-preview.png" width="350" alt="校园问答：学习室预约问题、模型回答和图书馆的两份原文"></a>
+<a href="https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph"><img src="docs/competition/assets/graph-preview.png" width="350" alt="知识图谱：从丘成桐班探索两项主修及它们与两所大学的关系"></a>
 
 ## 快速体验
 
-打开网站即可使用，无需登录或安装。
+打开网站即可操作，无需登录或安装。
 
-| 在网站上试什么 | 可以看到什么 |
+| 入口 | 可以怎样用 |
 | --- | --- |
-| 在「问答实录」选 **办一场 60 人分享会** | 图书馆哪间教室坐得下？学生如何预约？回答把 209 室的 60 个座位与学生团体的两种预约途径连起来，房间介绍和预约规则各有出处。 |
-| 选 **比较两份校历** | 对照两个学年的「第二学期」，查看各自的开学日期，核对哪一份校历标为暂定。 |
-| 切到 **动手检索** | 输入「成绩单」搜索官网资料，或从 15 道试点题中选择 TA108 自助终端问题，查看浏览器算出的前三条来源和相似度。 |
+| **校园问答** | 选「办一场 60 人分享会」。图书馆 209 室坐得下 60 人，但房间介绍只回答了容量问题。问答同时找出另一页的学生团体预约规则，你可以分别打开两份原文。 |
+| **知识图谱** | 从「丘成桐班」点进「人工智能」，再看哪所大学开设这项主修。回到丘成桐班，沿「数学科学」探索另一条路径，就能理解两校在这个双主修项目中各自承担什么。[学院项目介绍](https://sai.cuhk.edu.cn/page/259) |
 
-## 工作原理
+想自己找资料，还可以打开「动手检索」，输入「成绩单」搜索收录的网页，或选一道试点题查看来源排名。
 
-在完整系统中，BGE-M3 根据问题的含义找到相关网页片段，LightRAG 再利用实体之间的关系补充上下文。例如，系统把学年保存在学期名称中，让两份校历里的「第二学期」各自对应正确的原文。语言模型据此生成回答，并把引用映射回网页。公开演示提供已保存的真实问答，以及可在浏览器中运行的样本检索。
+## 数据与实现
 
-主索引收录了 **29,261 份网页文档**。另一次使用 36 页资料的检索试点中，30 道题有 29 道将预期来源排在首位，全部 30 道都在前三项内找到预期来源。这组数字衡量的是查找出处的表现。[逐题评测记录](docs/competition/evaluation.json) · [AI 协作日志](docs/competition/AI_COLLABORATION.md)
+- **问答**使用 BGE-M3 检索相关网页片段，结合 LightRAG 找到的实体和关系生成带出处的回答。线上评审版保留了真实问答记录，检索示例在浏览器内运行。
+- **图谱**将大学、项目、专业等实体表示为节点，将资料中能够核对的关系连成边。36 页资料的已验证试点图谱包含 **337 个节点、384 条边**。公开样例精选了其中的 **27 个节点和 30 条关系**，支持逐节点探索和查看官网依据。
+- 主索引共收录 **29,261 份网页文档**。单独在 36 页资料上测试 30 道来源检索题，29 题的预期网页排在第一，全部 30 题都能在前三项中找到预期网页。[逐题检索结果](docs/competition/evaluation.json) · [AI 协作日志](docs/competition/AI_COLLABORATION.md)
 
 ## English
 
-**CUSZ-GPT** helps students at The Chinese University of Hong Kong, Shenzhen find answers to everyday campus questions and check the university pages behind them. A student planning a talk for 60 people, for example, needs two pieces of information. The library’s room directory gives the seating capacity, while its booking policy explains how a student group can reserve the room. The assistant brings both into one answer.
+**CUSZ-GPT** gives students at The Chinese University of Hong Kong, Shenzhen two ways to explore campus information. Use **Campus Q&A** to answer a practical question, or use the **Knowledge Graph** to follow connections between programmes, majors and institutions. Both lead back to the university pages that support what you see.
 
-[Open the demo](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) and choose **办一场 60 人分享会** to follow that case, or **比较两份校历** to compare term dates. In **动手检索**, search for a keyword or select a pilot question to see the three highest-ranked sources. The public demo runs in the browser and includes recorded answers. The full system uses BGE-M3 and LightRAG to retrieve evidence and generate cited answers to new questions.
+| Try it | What to explore |
+| --- | --- |
+| [Campus Q&A](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) | Choose the 60-person student event. One library page identifies a room with enough seats, while another explains how student groups can reserve it. The recorded answer brings them together. |
+| [Knowledge Graph](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph) | Start at 丘成桐班 and select 人工智能 (Artificial Intelligence) or 数学科学 (Mathematical Sciences). Follow each major to the university that offers it, then open the source for that relationship. |
 
-The main index contains 29,261 web documents. In a separate 30-question retrieval pilot on 36 pages, the expected source ranked first for 29 questions and in the top three for all 30. [Evaluation results](docs/competition/evaluation.json) · [AI collaboration log](docs/competition/AI_COLLABORATION.md)
+The full Q&A system uses BGE-M3 and LightRAG. The public site includes recorded answers, browser-based retrieval and an interactive graph of 27 entities and 30 relationships drawn from a 36-page pilot graph with 337 nodes and 384 edges. The main index contains 29,261 web documents. In a separate 30-question retrieval pilot, the expected source ranked first for 29 questions and in the top three for all 30. [Evaluation results](docs/competition/evaluation.json)
 
 ## 本地运行 · Run locally
 
-下载并解压仓库，用浏览器打开 `docs/competition/index.html` 即可离线体验。要用模型回答新问题，可用仓库附带的四条图书馆资料建立一个小索引。[模型配置与运行命令](docs/competition/README.md#reproduce)
+下载并解压仓库，在浏览器中打开 `docs/competition/index.html`，即可离线体验问答、检索和图谱。要运行模型生成新回答，可使用随附的四条图书馆资料建立一个小索引。[模型配置与运行命令](docs/competition/README.md#reproduce)
 
-To try the demo offline, download and extract the repository, then open `docs/competition/index.html` in your browser. To generate fresh answers, follow the model setup and indexing commands using the four included library excerpts. [Model-backed quick start](docs/competition/README.md#reproduce)
+To explore the demo offline, download and extract the repository and open `docs/competition/index.html` in a browser. To generate fresh answers, follow the model setup and indexing commands using the four included library excerpts. [Model-backed quick start](docs/competition/README.md#reproduce)

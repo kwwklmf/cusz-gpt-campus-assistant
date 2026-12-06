@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#153d37">
-  <title>CUSZ-GPT 校园问答助手</title>
+  <title>CUSZ-GPT 校园问答与知识图谱</title>
   <link rel="stylesheet" href="assets/competition.css">
+  <link rel="stylesheet" href="assets/knowledge-graph.css">
   <script defer src="assets/pilot-data.js"></script>
+  <script defer src="assets/graph-data.js"></script>
   <script defer src="assets/competition.js"></script>
+  <script defer src="assets/knowledge-graph.js"></script>
 </head>
 <body>
   <header>
@@ -16,11 +19,12 @@
   <main class="wrap">
     <div class="intro">
       <p class="university">香港中文大学（深圳）</p>
-      <h1>校园问答助手</h1>
-      <p class="lead">用学生自己的问法，找到散落在校园网页里的答案，也找到它的出处。</p>
+      <h1>校园问答与知识图谱</h1>
+      <p class="lead">在问答里查校园规定，在图谱中探索课程、机构和书院之间的关系。两种入口都能查看校方原文。</p>
     </div>
     <nav aria-label="演示模式">
-      <button type="button" id="cases-tab" aria-controls="cases" aria-pressed="true">问答实录</button>
+      <button type="button" id="cases-tab" aria-controls="cases" aria-pressed="true">校园问答</button>
+      <button type="button" id="graph-tab" aria-controls="graph-panel" aria-pressed="false">知识图谱</button>
       <button type="button" id="search-tab" aria-controls="search" aria-pressed="false">动手检索</button>
     </nav>
     <noscript>请启用 JavaScript 以切换案例、核对来源及运行检索。也可通过页首链接观看演示短片。</noscript>
@@ -33,6 +37,43 @@
           <h3 id="source-label"></h3><div id="case-sources" class="sources"></div>
         </article>
       </div>
+    </section>
+    <section id="graph-panel" aria-label="校园知识图谱" hidden>
+      <div class="graph-workspace">
+        <div class="graph-heading">
+          <div>
+            <h2>探索知识图谱</h2>
+            <p>点选相邻实体继续展开，或查看当前关系的校方出处。</p>
+          </div>
+          <div class="graph-entry">
+            <label for="graph-topic">从哪里开始</label>
+            <select id="graph-topic"><option value="">选择探索起点</option></select>
+          </div>
+        </div>
+        <div id="graph-canvas" aria-label="当前实体及其相邻实体">
+          <svg id="graph-lines" aria-hidden="true"></svg>
+          <div id="graph-left" class="graph-branch"></div>
+          <div id="graph-center" class="graph-center" tabindex="-1"></div>
+          <div id="graph-right" class="graph-branch"></div>
+        </div>
+        <div class="graph-paging" id="graph-paging" hidden>
+          <button type="button" id="graph-prev">上一组关系</button>
+          <span id="graph-page-count"></span>
+          <button type="button" id="graph-next">下一组关系</button>
+        </div>
+        <div class="graph-evidence">
+          <div class="graph-evidence-heading">
+            <h3>关系与出处</h3>
+            <label class="graph-sr" for="graph-edge">选择要核对的关系</label>
+            <select id="graph-edge"></select>
+          </div>
+          <div aria-live="polite">
+            <p id="graph-description"></p>
+            <div id="graph-sources"></div>
+          </div>
+        </div>
+      </div>
+      <p id="graph-scope"></p>
     </section>
     <section id="search" aria-label="动手检索" hidden>
       <div class="search-panel">
