@@ -1,7 +1,12 @@
 "use strict";
 
 (() => {
-  const {nodes, edges, sources, entries} = campusGraph;
+  const {entries} = campusGraph;
+  const reviewedNodes = new Map(campusGraph.nodes.map(node => [node.id, node]));
+  const nodes = campusGraphIndex.nodes.map(node => ({label: node.id, ...node, ...reviewedNodes.get(node.id)}));
+  const edges = [...campusGraph.edges, ...campusGraphIndex.edges];
+  const sources = campusGraphIndex.sources;
+  const reviewedEdges = new Set(campusGraph.edges);
   const nodeById = new Map(nodes.map(node => [node.id, node]));
   const sourceByUrl = new Map(sources.map(source => [source.url, source]));
   const incident = new Map(nodes.map(node => [node.id, []]));
@@ -45,17 +50,20 @@
   }
 
   function showEvidence() {
-    const {edge} = incident.get(currentId)[selectedIndex];
+    const edge = incident.get(currentId)[selectedIndex]?.edge;
     edgeSelect.value = String(selectedIndex);
-    byId("graph-description").textContent = edge.description;
-    const links = edge.urls.map(url => {
+    edgeSelect.hidden = !edge;
+    byId("graph-description").textContent = edge ? edge.description : "试点资料记录了这个实体，尚未抽取出相邻关系。";
+    byId("graph-sources").setAttribute("aria-label", edge ? "关系出处" : "实体出处");
+    const links = (edge?.urls || nodeById.get(currentId).urls).map(url => {
       const link = element("a", sourceByUrl.get(url).title);
       link.href = url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       return link;
     });
-    byId("graph-sources").replaceChildren(...links);
+    const provenance = element("small", edge ? (reviewedEdges.has(edge) ? "已对照原文整理" : "关系由模型抽取，见校方原文") : "收录来源");
+    byId("graph-sources").replaceChildren(provenance, ...links);
   }
 
   function renderNeighbors() {
@@ -66,7 +74,7 @@
     const right = byId("graph-right");
     left.replaceChildren();
     right.replaceChildren();
-    canvas.style.setProperty("--neighbor-count", String(shown.length));
+    canvas.style.setProperty("--neighbor-count", String(Math.max(1, shown.length)));
     shown.forEach(({neighbor, edge}, index) => {
       const link = element("a", undefined, "graph-node");
       link.href = "#graph/" + encodeURIComponent(neighbor.id);
@@ -116,6 +124,37 @@
     option.value = entry.id;
     topic.append(option);
   }
+  const queryInput = byId("entity-query");
+  const matches = byId("entity-matches");
+  const normalize = value => value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+  function findEntities() {
+    const query = normalize(queryInput.value);
+    matches.replaceChildren();
+    if (!query) return;
+    const ranked = nodes.map(node => {
+      const label = normalize(node.label);
+      const id = normalize(node.id);
+      const rank = label === query || id === query ? 0 : label.startsWith(query) || id.startsWith(query) ? 1 : 2;
+      return {node, rank, found: label.includes(query) || id.includes(query)};
+    }).filter(row => row.found).sort((a, b) => a.rank - b.rank || a.node.label.length - b.node.label.length);
+    if (!ranked.length) matches.append(element("span", "未找到这个名称，可以试试简称或部分名称。"));
+    for (const {node} of ranked.slice(0, 8)) {
+      const link = element("a", node.label);
+      link.href = "#graph/" + encodeURIComponent(node.id);
+      matches.append(link);
+    }
+    if (ranked.length > 8) matches.append(element("span", `共 ${ranked.length} 项，可继续输入以缩小范围。`));
+  }
+  queryInput.addEventListener("input", findEntities);
+  queryInput.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.isComposing) matches.querySelector("a")?.click();
+  });
+  matches.addEventListener("click", event => {
+    if (event.target.closest("a")) {
+      queryInput.value = "";
+      matches.replaceChildren();
+    }
+  });
   topic.addEventListener("change", () => {
     if (topic.value) location.hash = "graph/" + encodeURIComponent(topic.value);
   });
@@ -133,7 +172,7 @@
       showEvidence();
     });
   }
-  byId("graph-scope").textContent = `选自 36 页校园资料的试点图谱 · ${nodes.length} 个实体 · ${edges.length} 条关系 · ${sources.length} 份校方来源`;
+  byId("graph-scope").textContent = `${sources.length} 页校方资料 · ${nodes.length} 个实体 · ${edges.length} 条关系，其中 ${reviewedEdges.size} 条已另行对照原文整理。`;
   new ResizeObserver(drawEdges).observe(canvas);
   document.fonts.ready.then(drawEdges);
   window.addEventListener("campus-graph-open", openGraph);

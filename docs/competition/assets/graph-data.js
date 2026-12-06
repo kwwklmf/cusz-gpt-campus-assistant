@@ -143,7 +143,7 @@ const campusGraph = {
       "target": "人工智能",
       "label": "双主修方向",
       "keywords": "专业设置,主修专业",
-      "description": "丘成桐班的双主修方向包括人工智能，学生在港中大（深圳）修读这一主修。",
+      "description": "丘成桐班的人工智能主修在港中大（深圳）修读。由深圳校区录取时，人工智能列第一主修，由香港中文大学录取时则列第二主修。",
       "urls": [
         "https://ccco.cuhk.edu.cn/page/417",
         "https://sai.cuhk.edu.cn/page/259"
@@ -154,7 +154,7 @@ const campusGraph = {
       "target": "数学科学",
       "label": "双主修方向",
       "keywords": "专业设置,主修专业",
-      "description": "丘成桐班的双主修方向包括数学科学，学生在香港中文大学修读这一主修。",
+      "description": "丘成桐班的数学科学主修在香港中文大学修读。由香港中文大学录取时，数学科学列第一主修，由港中大（深圳）录取时则列第二主修。",
       "urls": [
         "https://ccco.cuhk.edu.cn/page/417",
         "https://sai.cuhk.edu.cn/page/259"
@@ -165,7 +165,7 @@ const campusGraph = {
       "target": "数学与应用数学",
       "label": "单主修方向",
       "keywords": "专业设置",
-      "description": "丘成桐班的单主修培养路径可选择数学与应用数学专业。",
+      "description": "按中大合作办公室的专业设置，港中大（深圳）录取的丘成桐班学生可选择单主修数学与应用数学，香港中文大学录取学生的单主修方向为数学科学。",
       "urls": [
         "https://ccco.cuhk.edu.cn/page/417"
       ]
@@ -194,9 +194,9 @@ const campusGraph = {
     {
       "source": "人工智能",
       "target": "香港中文大学(深圳)",
-      "label": "开设第一主修",
+      "label": "深圳录取的第一主修",
       "keywords": "开设",
-      "description": "在丘成桐班的双主修方案中，香港中文大学（深圳）开设第一主修人工智能。",
+      "description": "按港中大（深圳）录取学生的丘成桐班双主修方案，香港中文大学（深圳）开设第一主修人工智能。",
       "urls": [
         "https://sai.cuhk.edu.cn/page/259"
       ]
@@ -204,9 +204,9 @@ const campusGraph = {
     {
       "source": "数学科学",
       "target": "香港中文大学",
-      "label": "开设第二主修",
+      "label": "深圳录取的第二主修",
       "keywords": "开设",
-      "description": "在丘成桐班的双主修方案中，香港中文大学开设第二主修数学科学。",
+      "description": "按港中大（深圳）录取学生的丘成桐班双主修方案，香港中文大学开设第二主修数学科学。",
       "urls": [
         "https://sai.cuhk.edu.cn/page/259"
       ]

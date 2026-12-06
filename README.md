@@ -8,15 +8,15 @@ CUSZ-GPT 帮助香港中文大学（深圳）的学生用两种方式了解校�
 
 **校园问答 · Campus Q&A**
 
-学生在原系统中一次问了三个预约条件。工作台在同一条回答里给出校园账户、至少两人和可提前七天，并列出参考条目。[图书馆预约页](https://library.cuhk.edu.cn/zh-hans/study-room-reservation) · [学习室使用规则](https://library.cuhk.edu.cn/zh-hans/study-room-regulations)
+三个本科生想约图书馆学习室。在网站输入这个问题，回答会同时列出本科生、交换生和其他读者的时长限制。截图中，本机阅读模型标出了「2 小时」。[学习室使用规则](https://library.cuhk.edu.cn/zh-hans/study-room-regulations) · [查看原系统问答记录](docs/competition/screenshots/campus-qa.png)
 
-![原系统问答工作台的真实记录：学生询问学习室预约条件，系统回答并列出参考条目。](docs/competition/screenshots/campus-qa.png)
+![网站实际运行画面，显示新输入的问题、学习室时长、校方出处及本机模型标出的片段。](docs/competition/screenshots/online-qa.png)
 
 **知识图谱 · Knowledge Graph**
 
-在原系统的 LightRAG 图谱浏览器中选中「丘成桐班」，一跳视图显示 21 个节点和 24 条关系。图上能看到「数学科学」和「中大合作办公室」等相邻实体，右侧列出所选节点的属性与邻接关系。[在公开演示中探索丘成桐班](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)
+从「丘成桐班」出发，可以沿「人工智能」或「数学科学」探索两所大学各自开设的主修。图中的相邻实体可点击，关系面板给出学院的原文出处。[在网站中探索](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph) · [查看原系统 LightRAG 图谱](docs/competition/screenshots/campus-graph.png)
 
-![原系统图谱实拍：丘成桐班与周围实体的连线及关系标签，右侧可见节点详情。](docs/competition/screenshots/campus-graph.png)
+![网站实际图谱，中心为丘成桐班，周围展示双主修、所属院校等相邻实体，下方附关系与出处。](docs/competition/screenshots/online-graph.png)
 
 ## 快速体验
 
@@ -24,15 +24,15 @@ CUSZ-GPT 帮助香港中文大学（深圳）的学生用两种方式了解校�
 
 | 入口 | 可以怎样用 |
 | --- | --- |
-| **校园问答** | 选「办一场 60 人分享会」。图书馆 209 室坐得下 60 人，但房间介绍只回答了容量问题。问答同时找出另一页的学生团体预约规则，你可以分别打开两份原文。 |
-| **知识图谱** | 从「丘成桐班」点进「人工智能」，再看哪所大学开设这项主修。回到丘成桐班，沿「数学科学」探索另一条路径，就能理解两校在这个双主修项目中各自承担什么。[学院项目介绍](https://sai.cuhk.edu.cn/page/259) |
+| **校园问答** | 输入「我们两个本科生去图书馆小组学习室，一次能约多久？」或自己换个问法。回答会附上学习室规则。还可以让本机阅读模型在第一条依据里标出相关片段。 |
+| **知识图谱** | 从「丘成桐班」点进「人工智能」，再看哪所大学开设这项主修。也可以搜索实体名称，沿相邻节点继续探索，查看每条关系的校方出处。[学院项目介绍](https://sai.cuhk.edu.cn/page/259) |
 
 想自己找资料，还可以打开「动手检索」，输入「成绩单」搜索收录的网页，或选一道试点题查看来源排名。
 
 ## 数据与实现
 
-- **问答**使用 BGE-M3 检索相关网页片段，结合 LightRAG 找到的实体和关系生成带出处的回答。线上评审版保留了真实问答记录，检索示例在浏览器内运行。
-- **图谱**将大学、项目、专业等实体表示为节点，将资料中能够核对的关系连成边。36 页资料的已验证试点图谱包含 **337 个节点、384 条边**。公开样例精选了其中的 **27 个节点和 30 条关系**，支持逐节点探索和查看官网依据。
+- **问答**使用 BGE-M3 检索相关网页片段，结合 LightRAG 找到的实体和关系生成带出处的回答。线上版在浏览器内检索由 46 个校方网页整理出的 93 段资料，按提问提取有依据的答句，资料不足时提示缺口。可选的中文 ALBERT 阅读模型在本机标出相关片段，首次使用约下载 28 MB。
+- **图谱**将大学、项目、专业等实体表示为节点，将资料中能够核对的关系连成边。36 页资料的已验证试点图谱包含 **337 个节点、384 条边**。线上版支持搜索全部试点实体。30 条关系另经原文核对，其余关系显示模型抽取标记，每条都附出处。
 - 主索引共收录 **29,261 份网页文档**。单独在 36 页资料上测试 30 道来源检索题，29 题的预期网页排在第一，全部 30 题都能在前三项中找到预期网页。[逐题检索结果](docs/competition/evaluation.json) · [AI 协作日志](docs/competition/AI_COLLABORATION.md)
 
 ## English
@@ -41,13 +41,18 @@ CUSZ-GPT 帮助香港中文大学（深圳）的学生用两种方式了解校�
 
 | Try it | What to explore |
 | --- | --- |
-| [Campus Q&A](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) | Choose the 60-person student event. One library page identifies a room with enough seats, while another explains how student groups can reserve it. The recorded answer brings them together. |
+| [Campus Q&A](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) | Type a new question in Chinese, such as “两个本科生能约几小时的小组学习室？” (How long can two undergraduates book a study room?). Check the cited library rules or use the optional on-device reader to highlight a relevant span. |
 | [Knowledge Graph](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph) | Start at 丘成桐班 and select 人工智能 (Artificial Intelligence) or 数学科学 (Mathematical Sciences). Follow each major to the university that offers it, then open the source for that relationship. |
 
-The full Q&A system uses BGE-M3 and LightRAG. The public site includes recorded answers, browser-based retrieval and an interactive graph of 27 entities and 30 relationships drawn from a 36-page pilot graph with 337 nodes and 384 edges. The main index contains 29,261 web documents. In a separate 30-question retrieval pilot, the expected source ranked first for 29 questions and in the top three for all 30. [Evaluation results](docs/competition/evaluation.json)
+The full Q&A system uses BGE-M3 and LightRAG. The public site answers new questions against 93 passages from 46 university pages in the browser. An optional Chinese ALBERT reader runs locally and downloads about 28 MB on first use. The graph includes all 337 entities and 384 relationships from the 36-page pilot. Each relationship links to its source, and the interface distinguishes the 30 reviewed relationships. The main index contains 29,261 web documents. In a separate 30-question retrieval pilot, the expected source ranked first for 29 questions and in the top three for all 30. [Evaluation results](docs/competition/evaluation.json)
 
 ## 本地运行 · Run locally
 
-下载并解压仓库，在浏览器中打开 `docs/competition/index.html`，即可离线体验问答、检索和图谱。要运行模型生成新回答，可使用随附的四条图书馆资料建立一个小索引。[模型配置与运行命令](docs/competition/README.md#reproduce)
+下载并解压仓库即可本地运行。运行下方命令后，打开 `http://localhost:8000/competition/` 即可体验含模型精读的问答和图谱。若要复现原项目的生成式问答，可用附带的四条图书馆资料建立一个小索引。[模型配置与运行命令](docs/competition/README.md#reproduce)
 
-To explore the demo offline, download and extract the repository and open `docs/competition/index.html` in a browser. To generate fresh answers, follow the model setup and indexing commands using the four included library excerpts. [Model-backed quick start](docs/competition/README.md#reproduce)
+From the repository root, serve the site locally and open `http://localhost:8000/competition/`. The browser reader and graph assets are included. To reproduce the original generative pipeline, index the four library excerpts using the setup guide. [Model-backed quick start](docs/competition/README.md#reproduce)
+
+
+```bash
+python3 -m http.server 8000 --directory docs
+```

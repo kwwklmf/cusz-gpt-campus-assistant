@@ -7,10 +7,16 @@
   <title>CUSZ-GPT 校园问答与知识图谱</title>
   <link rel="stylesheet" href="assets/competition.css">
   <link rel="stylesheet" href="assets/knowledge-graph.css">
+  <link rel="stylesheet" href="assets/live-qa.css">
   <script defer src="assets/pilot-data.js"></script>
   <script defer src="assets/graph-data.js"></script>
+  <script defer src="assets/graph-index.js"></script>
+  <script defer src="assets/qa-evidence.js"></script>
+  <script defer src="assets/qa-engine.js"></script>
   <script defer src="assets/competition.js"></script>
   <script defer src="assets/knowledge-graph.js"></script>
+  <script defer src="assets/qa-model.js"></script>
+  <script defer src="assets/live-qa.js"></script>
 </head>
 <body>
   <header>
@@ -22,13 +28,40 @@
       <h1>校园问答与知识图谱</h1>
       <p class="lead">在问答里查校园规定，在图谱中探索课程、机构和书院之间的关系。两种入口都能查看校方原文。</p>
     </div>
-    <nav aria-label="演示模式">
+    <nav aria-label="校园助手功能">
       <button type="button" id="cases-tab" aria-controls="cases" aria-pressed="true">校园问答</button>
       <button type="button" id="graph-tab" aria-controls="graph-panel" aria-pressed="false">知识图谱</button>
       <button type="button" id="search-tab" aria-controls="search" aria-pressed="false">动手检索</button>
     </nav>
     <noscript>请启用 JavaScript 以切换案例、核对来源及运行检索。也可通过页首链接观看演示短片。</noscript>
-    <section id="cases" aria-label="问答实录">
+    <section id="cases" aria-label="校园问答">
+      <div class="live-card">
+        <form id="ask-form">
+          <h2><label for="live-question">你想了解哪件校园事？</label></h2>
+          <p class="ask-hint" id="ask-hint">用中文提问，从收录的 46 个校方网页中查找答案和出处。查询校历时，请写明学年。</p>
+          <div class="ask-row">
+            <textarea rows="2" id="live-question" maxlength="360" aria-describedby="ask-hint" required placeholder="例如：我们两个本科生去图书馆小组学习室，一次能预约多久？"></textarea>
+            <button class="primary" type="submit">提问</button>
+          </div>
+          <div class="ask-examples" aria-label="一键试问">
+            <span>试着问</span>
+            <button type="button">小组学习室需要几人，能提前几天约？</button>
+            <button type="button">2026–27 学年第二学期哪天开学？</button>
+            <button type="button">丘成桐班的两个主修是什么？</button>
+          </div>
+        </form>
+        <article id="live-result" hidden aria-label="本次回答" aria-live="polite">
+          <h3 id="live-heading"></h3>
+          <div id="live-answer"></div>
+          <div id="live-links" class="live-links"></div>
+          <div id="model-tools" hidden>
+            <button type="button" id="model-read">用本机模型标出重点</button>
+            <span id="model-hint"></span>
+            <p id="model-status" role="status"></p>
+          </div>
+        </article>
+      </div>
+      <details class="case-archive"><summary>查看原系统问答实录</summary>
       <div class="case-grid">
         <aside class="case-list"><h2>选一个校园场景</h2><div id="case-menu"></div></aside>
         <article class="case-body" aria-live="polite">
@@ -37,6 +70,7 @@
           <h3 id="source-label"></h3><div id="case-sources" class="sources"></div>
         </article>
       </div>
+      </details>
     </section>
     <section id="graph-panel" aria-label="校园知识图谱" hidden>
       <div class="graph-workspace">
@@ -49,6 +83,11 @@
             <label for="graph-topic">从哪里开始</label>
             <select id="graph-topic"><option value="">选择探索起点</option></select>
           </div>
+        </div>
+        <div class="entity-search">
+          <label for="entity-query">查找实体</label>
+          <input id="entity-query" type="search" placeholder="输入专业、机构或活动名称" autocomplete="off" maxlength="100" aria-controls="entity-matches">
+          <div id="entity-matches" aria-live="polite"></div>
         </div>
         <div id="graph-canvas" aria-label="当前实体及其相邻实体">
           <svg id="graph-lines" aria-hidden="true"></svg>
@@ -88,7 +127,7 @@
         <div id="result-panel" aria-live="polite"><h3 id="result-title"></h3><div id="results"></div></div>
       </div>
     </section>
-    <footer>离线评审版 · 资料与问答记录来自项目 2026 年 11 月快照。办理事项请核对所附官网的最新说明。</footer>
+    <footer>问答与图谱在你的浏览器中运行。资料来自项目收藏的校方网页，办理事项请核对所附官网的最新说明。</footer>
   </main>
 </body>
 </html>
