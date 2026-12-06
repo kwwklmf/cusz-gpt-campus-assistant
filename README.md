@@ -2,7 +2,7 @@
 
 # CUSZ-GPT · 校园问答与知识图谱
 
-**[进入原系统（需连接校园网）](http://10.27.127.9:37013/webui/) · [公开网页版（校外可用）](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) · [原系统截图](#original-screenshots) · [English](#english)**
+**[进入校园问答与知识图谱（需连接校园网）](http://10.27.127.9:37013/webui/) · [原系统截图](#original-screenshots) · [English](#english)**
 
 在香港中文大学（深圳），查第二学期哪天开学要找教务处校历，了解一位老师的研究方向要找学院主页，判断某个研究生项目是否适合自己，还要翻课程介绍。CUSZ-GPT 把这些分散的公开资料做成了两个可以一起使用的工具。
 
@@ -30,9 +30,7 @@
 
 连接香港中文大学（深圳）校园网后，打开原系统，在「检索」中提问，或在「知识图谱」中搜索节点、展开相邻关系。下方截图来自这套使用主索引的系统。
 
-**公开网页版**在校外也能使用，问答和图谱位于同一页。系统用 46 个校方网页中的 93 段资料回答中文问题，可选的本机阅读模型首次下载约 28 MB。图谱开放了 36 页试点的全部 337 个节点和 384 条关系，每条关系附出处，其中 30 条另行对照原文整理。[在线提问](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [探索图谱](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)
-
-我们在同一套 36 页试点资料上用 30 道题检查来源检索。29 题的预期网页排在第一，30 题均排在前三。这项测试衡量找回正确网页的能力，生成答案的准确性仍需逐项对照原文。[逐题结果与 46 个主机名的统计](docs/competition/evaluation.json) · [AI 协作日志](docs/competition/AI_COLLABORATION.md)
+我们在收录了 36 个网页的试点索引上用 30 道题检查来源检索。29 题的预期网页排在第一，30 题均排在前三。这项测试衡量找回正确网页的能力，生成答案的准确性仍需逐项对照原文。[逐题结果与 46 个主机名的统计](docs/competition/evaluation.json) · [AI 协作日志](docs/competition/AI_COLLABORATION.md)
 
 <a id="original-screenshots"></a>
 
@@ -72,17 +70,17 @@
 
 ### 本地运行
 
-从仓库根目录运行下列命令，打开 `http://localhost:8000/competition/` 即可使用浏览器版。要复现原项目的生成式问答，可使用仓库提供的四份图书馆资料节选建立小索引。[模型配置与复现步骤](docs/competition/README.md#reproduce)
+项目使用 Python 3.11 或更高版本。`python -m campus_rag build` 将采集的网页写入索引，`python -m campus_rag query --answer` 使用语言模型和 BGE-M3 嵌入服务检索并回答问题。可在仓库根目录运行以下命令检查文档与实体处理规则。[模型配置、建库与查询命令](campus_rag/README.md)
 
 ```bash
-python3 -m http.server 8000 --directory docs
+python3 -m unittest campus_rag.test_pipeline
 ```
 
 <a id="english"></a>
 
 ## English
 
-**[Open the original system (campus network required)](http://10.27.127.9:37013/webui/) · [Public browser edition (available off campus)](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) · [Original system screenshots](#english-screenshots) · [中文](#chinese)**
+**[Open Campus Q&A and Knowledge Graph (campus network required)](http://10.27.127.9:37013/webui/) · [Original system screenshots](#english-screenshots) · [中文](#chinese)**
 
 At The Chinese University of Hong Kong, Shenzhen, the Registry publishes semester dates, schools maintain faculty profiles, and graduate programmes describe their courses on separate sites. CUSZ-GPT brings these public pages together in two tools students can use side by side.
 
@@ -110,9 +108,7 @@ The main index uses public pages collected on **24 November 2026** from **46 hos
 
 Connect to the CUHK-Shenzhen campus network and open the original system. Choose **检索** (Retrieval) to ask a question, or **知识图谱** (Knowledge Graph) to search for a node and explore its neighbours. The screenshots below come from this system running the main index.
 
-The **public browser edition** is also available off campus, with Q&A and the graph on the same page. It answers Chinese questions using 93 passages from 46 university pages. An optional on-device reader downloads about 28 MB on first use. The graph contains all 337 nodes and 384 relationships from a 36-page pilot. Each relationship links to its source, and 30 were separately reviewed against the original pages. [Ask a question](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [Explore the graph](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)
-
-We tested source retrieval with 30 questions on the same 36-page pilot. The expected page ranked first for 29 questions and in the top three for all 30. This measures retrieval of the expected source. The accuracy of generated answers requires a separate check against the cited text. [Per-question results and counts by hostname](docs/competition/evaluation.json) · [AI collaboration log](docs/competition/AI_COLLABORATION.md)
+We tested source retrieval with 30 questions on a pilot index of 36 web pages. The expected page ranked first for 29 questions and in the top three for all 30. This measures retrieval of the expected source. The accuracy of generated answers requires a separate check against the cited text. [Per-question results and counts by hostname](docs/competition/evaluation.json) · [AI collaboration log](docs/competition/AI_COLLABORATION.md)
 
 <a id="english-screenshots"></a>
 
@@ -152,8 +148,8 @@ We tested source retrieval with 30 questions on the same 36-page pilot. The expe
 
 ### Run locally
 
-From the repository root, run the command below and open `http://localhost:8000/competition/` to use the browser edition. To reproduce the original generative Q&A pipeline, build a small index with the four library excerpts included in the repository. [Model setup and reproduction steps](docs/competition/README.md#reproduce)
+The project uses Python 3.11 or later. `python -m campus_rag build` indexes the collected web pages. `python -m campus_rag query --answer` uses the language model and BGE-M3 embeddings to retrieve evidence and answer questions. Run the command below from the repository root to test the document and entity processing rules. [Model setup, indexing and query commands](campus_rag/README.md)
 
 ```bash
-python3 -m http.server 8000 --directory docs
+python3 -m unittest campus_rag.test_pipeline
 ```
