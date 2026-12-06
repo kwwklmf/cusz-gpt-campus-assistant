@@ -30,7 +30,7 @@
 
 连接香港中文大学（深圳）校园网后，打开原系统，在「检索」中提问，或在「知识图谱」中搜索节点、展开相邻关系。下方截图来自这套使用主索引的系统。
 
-我们在收录了 36 个网页的试点索引上用 30 道题检查来源检索。29 题的预期网页排在第一，30 题均排在前三。这项测试衡量找回正确网页的能力，生成答案的准确性仍需逐项对照原文。团队使用 OpenAI Codex 核对了原始排名并整理了下方截图。[逐题结果与 46 个主机名的统计](docs/competition/evaluation.json)
+我们在收录了 36 个网页的试点索引上用 30 道题检查来源检索。29 题的预期网页排在第一，30 题均排在前三。这项测试衡量找回正确网页的能力，生成答案的准确性仍需逐项对照原文。开发期间，团队使用 OpenAI Codex 对比模型、调试实体合并规则，并测试索引的分批保存和断点恢复。[逐题结果与 46 个主机名的统计](docs/competition/evaluation.json)
 
 <a id="original-screenshots"></a>
 
@@ -108,7 +108,7 @@ The main index uses public pages collected on **24 November 2026** from **46 hos
 
 Connect to the CUHK-Shenzhen campus network and open the original system. Choose **检索** (Retrieval) to ask a question, or **知识图谱** (Knowledge Graph) to search for a node and explore its neighbours. The screenshots below come from this system running the main index.
 
-We tested source retrieval with 30 questions on a pilot index of 36 web pages. The expected page ranked first for 29 questions and in the top three for all 30. This measures retrieval of the expected source. The accuracy of generated answers requires a separate check against the cited text. The team used OpenAI Codex to check the original rankings and capture the screenshots below. [Per-question results and counts by hostname](docs/competition/evaluation.json)
+We tested source retrieval with 30 questions on a pilot index of 36 web pages. The expected page ranked first for 29 questions and in the top three for all 30. This measures retrieval of the expected source. The accuracy of generated answers requires a separate check against the cited text. During development, the team used OpenAI Codex to compare models, debug entity resolution and test batch writes and recovery after interruptions. [Per-question results and counts by hostname](docs/competition/evaluation.json)
 
 <a id="english-screenshots"></a>
 
