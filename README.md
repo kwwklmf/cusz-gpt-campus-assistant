@@ -52,6 +52,10 @@
 
 #### 知识图谱
 
+**校园知识图谱总览**　这张图展示了主索引中连接较多的 120 个节点，以及它们之间的 1,775 条关系。图中的绿色节点包括人文社科学院、学勤书院等机构，蓝色节点代表人物或角色。连线表示两个节点之间的关系。
+
+![校园知识图谱总览，120 个节点用连线连成网络，其中有学院、书院、人物和研究方向。](docs/competition/screenshots/campus-graph-overview.png)
+
 **计算社会科学**　相邻节点包括人文社科学院、机器学习和大数据。
 
 ![计算社会科学 相邻节点包括人文社科学院、机器学习和大数据。](docs/competition/screenshots/hss-computational-social-science.png)
@@ -125,6 +129,10 @@ We tested source retrieval with 30 questions on the same 36-page pilot. The expe
 ![Where can undergraduate alumni print an official transcript at the weekend? The self-service terminal beside the Registry’s main entrance is open 24 hours a day, including weekends and public holidays.](docs/competition/screenshots/registry-transcript-hours.png)
 
 #### Knowledge graph
+
+**Campus knowledge graph overview** This view shows 120 highly connected nodes from the main index and the 1,775 relationships among them. Green nodes include institutions such as the School of Humanities and Social Science and Diligentia College. Blue nodes represent people or roles. A line connects two related nodes.
+
+![Overview of 120 interconnected campus graph nodes, including schools, residential colleges, people and research fields.](docs/competition/screenshots/campus-graph-overview.png)
 
 **Computational social science** Neighbours include HSS, machine learning and big data.
 
