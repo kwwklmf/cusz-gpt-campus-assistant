@@ -18,6 +18,26 @@ CUSZ-GPT 帮助香港中文大学（深圳）的学生用两种方式了解校�
 
 ![网站实际图谱，中心为丘成桐班，周围展示双主修、所属院校等相邻实体，下方附关系与出处。](docs/competition/screenshots/online-graph.png)
 
+### 更多校园问答 · Campus questions
+
+**52 人的社团分享会，哪间培训室坐得下？** 图书馆 209 室有 60 个座位，309 室有 40 个。回答还找到另一份预约规则，说明学生团体可以请老师代订，或至少提前三天交表。[现场提问](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [培训教室](https://library.cuhk.edu.cn/zh-hans/training-room) · [预约规则](https://library.cuhk.edu.cn/zh-hans/training-room-regulations)
+
+<img src="docs/competition/screenshots/qa-training-room.png" width="500" alt="为 52 人活动选出 209 室，房间容量与团体预约办法分别附有图书馆出处。">
+
+**两个学年的第二学期分别哪天开学？** 2025–26 学年的答案是 2026 年 1 月 5 日。2026–27 学年的答案是 2027 年 1 月 11 日，后一份校历标为暂定。两条答句各自链接到对应学年的原文。[2025–26 校历](https://registry.cuhk.edu.cn/page/250) · [2026–27 暂定校历](https://registry.cuhk.edu.cn/page/277)
+
+<img src="docs/competition/screenshots/qa-calendar-comparison.png" width="500" alt="对照两个学年第二学期的开课日期，每个日期下都有对应的教务处校历。">
+
+### 更多图谱节点 · Graph nodes
+
+**永平书院面向哪些学生？** 从「永平书院」选中「研究生」，图谱会标出两者的关系。旁边的「全人培养」是另一个可继续探索的节点。[打开永平书院节点](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph/%E6%B0%B8%E5%B9%B3%E4%B9%A6%E9%99%A2) · [书院简介](https://duanfamily.cuhk.edu.cn/page/119)
+
+<img src="docs/competition/screenshots/graph-yongping-college.png" width="660" alt="永平书院连接研究生、全人培养等实体，当前高亮的关系是核心学生群体。">
+
+**正式成绩单可以在哪里打印？** 「自助打印终端」连接了可打印的文件和设备位置。选中「教务处正门旁」，下方就能打开教务处的办理指南。[打开自助打印终端节点](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph/%E8%87%AA%E5%8A%A9%E6%89%93%E5%8D%B0%E7%BB%88%E7%AB%AF) · [正式成绩单申请指南](https://registry.cuhk.edu.cn/page/387)
+
+<img src="docs/competition/screenshots/graph-transcript-terminal.png" width="660" alt="自助打印终端连接正式成绩单、毕业证明信和两个地点，高亮教务处正门旁的位置关系。">
+
 ## 快速体验
 
 打开网站即可操作，无需登录或安装。
@@ -43,6 +63,8 @@ CUSZ-GPT 帮助香港中文大学（深圳）的学生用两种方式了解校�
 | --- | --- |
 | [Campus Q&A](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) | Type a new question in Chinese, such as “两个本科生能约几小时的小组学习室？” (How long can two undergraduates book a study room?). Check the cited library rules or use the optional on-device reader to highlight a relevant span. |
 | [Knowledge Graph](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph) | Start at 丘成桐班 and select 人工智能 (Artificial Intelligence) or 数学科学 (Mathematical Sciences). Follow each major to the university that offers it, then open the source for that relationship. |
+
+The screenshots show how to choose a room for 52 participants, compare two academic calendars, explore Yongping College, and locate a self-service transcript printer. [Q&A screenshots](#更多校园问答--campus-questions) · [Graph screenshots](#更多图谱节点--graph-nodes)
 
 The full Q&A system uses BGE-M3 and LightRAG. The public site answers new questions against 93 passages from 46 university pages in the browser. An optional Chinese ALBERT reader runs locally and downloads about 28 MB on first use. The graph includes all 337 entities and 384 relationships from the 36-page pilot. Each relationship links to its source, and the interface distinguishes the 30 reviewed relationships. The main index contains 29,261 web documents. In a separate 30-question retrieval pilot, the expected source ranked first for 29 questions and in the top three for all 30. [Evaluation results](docs/competition/evaluation.json)
 
