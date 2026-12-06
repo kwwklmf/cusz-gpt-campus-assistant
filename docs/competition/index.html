@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d37">
+  <title>CUSZ-GPT 校园问答助手</title>
+  <link rel="stylesheet" href="assets/competition.css">
+  <script defer src="assets/pilot-data.js"></script>
+  <script defer src="assets/competition.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top"><a class="brand" href="./index.html">CUSZ<span>–</span>GPT</a><a class="film" href="campus-demo.mp4">观看演示短片 ↗</a></div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="university">香港中文大学（深圳）</p>
+      <h1>校园问答助手</h1>
+      <p class="lead">用学生自己的问法，找到散落在校园网页里的答案，也找到它的出处。</p>
+    </div>
+    <nav aria-label="演示模式">
+      <button type="button" id="cases-tab" aria-controls="cases" aria-pressed="true">问答实录</button>
+      <button type="button" id="search-tab" aria-controls="search" aria-pressed="false">动手检索</button>
+    </nav>
+    <noscript>请启用 JavaScript 以切换案例、核对来源及运行检索。也可通过页首链接观看演示短片。</noscript>
+    <section id="cases" aria-label="问答实录">
+      <div class="case-grid">
+        <aside class="case-list"><h2>选一个校园场景</h2><div id="case-menu"></div></aside>
+        <article class="case-body" aria-live="polite">
+          <p class="label" id="case-type"></p><h2 id="case-question"></h2>
+          <h3 id="answer-label"></h3><div id="case-answer"></div>
+          <h3 id="source-label"></h3><div id="case-sources" class="sources"></div>
+        </article>
+      </div>
+    </section>
+    <section id="search" aria-label="动手检索" hidden>
+      <div class="search-panel">
+        <h2>检索校园资料</h2>
+        <p class="hint">选一道试点题，浏览器会用保存的 BGE-M3 向量给 18 篇网页重新排序。也可输入关键词，搜索这 18 篇资料和 4 篇图书馆资料的标题与摘要。</p>
+        <form id="search-form">
+          <label for="query">问题或关键词</label>
+          <div class="search-row"><input id="query" type="search" maxlength="240" required placeholder="例如：学习室、成绩单、TA108"><button class="primary" type="submit">检索</button></div>
+        </form>
+        <label for="question-bank">或从 15 道试点题中选择</label>
+        <select id="question-bank"><option value="">选择问题并计算向量相似度</option></select>
+        <div id="result-panel" aria-live="polite"><h3 id="result-title"></h3><div id="results"></div></div>
+      </div>
+    </section>
+    <footer>离线评审版 · 资料与问答记录来自项目 2026 年 11 月快照。办理事项请核对所附官网的最新说明。</footer>
+  </main>
+</body>
+</html>

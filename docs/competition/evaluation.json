@@ -1,0 +1,538 @@
+{
+  "title": "CUSZ-GPT 校园问答助手 | 检索评测与主索引统计",
+  "pilot_retrieval": {
+    "evaluation_date": "2026-11-25",
+    "mode": "LightRAG mix",
+    "scope": "36 页试点索引上的来源检索。每题指定一个预期网页。按检索片段的先后顺序对来源 URL 去重，保留各网页首次出现的位置，从 1 计数。数据不包含生成答案评分。",
+    "indexed_documents": 36,
+    "evaluated_questions": 30,
+    "hit_at_1": 29,
+    "hit_at_3": 30,
+    "results": [
+      {
+        "id": "q01",
+        "question": "按暂定校历，2026–27 学年第二学期哪天开学？",
+        "gold_url": "https://registry.cuhk.edu.cn/page/277",
+        "top3_urls": [
+          "https://registry.cuhk.edu.cn/page/277",
+          "https://registry.cuhk.edu.cn/page/250",
+          "https://intladmissions.cuhk.edu.cn/en/page/190"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q02",
+        "question": "2025–26 学年的春季学期是几月几日开课的？",
+        "gold_url": "https://registry.cuhk.edu.cn/page/250",
+        "top3_urls": [
+          "https://registry.cuhk.edu.cn/page/250",
+          "https://registry.cuhk.edu.cn/page/277",
+          "https://medpg.cuhk.edu.cn/node/117"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q03",
+        "question": "用教务处自助机打纸质中文正式成绩单，每类有几份免费，超过了每份多少钱？",
+        "gold_url": "https://registry.cuhk.edu.cn/page/342",
+        "top3_urls": [
+          "https://registry.cuhk.edu.cn/page/342",
+          "https://registry.cuhk.edu.cn/page/387",
+          "https://registry.cuhk.edu.cn/page/195"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q04",
+        "question": "2027年起入学的普通本科生，一年学费和住宿费分别是多少？",
+        "gold_url": "https://admissions.cuhk.edu.cn/page/798",
+        "top3_urls": [
+          "https://admissions.cuhk.edu.cn/page/798",
+          "https://registry.cuhk.edu.cn/page/342",
+          "https://medpg.cuhk.edu.cn/node/117"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q05",
+        "question": "2027年国际本科生每学年医疗保险费是多少？",
+        "gold_url": "https://intladmissions.cuhk.edu.cn/en/page/54",
+        "top3_urls": [
+          "https://intladmissions.cuhk.edu.cn/en/page/54",
+          "https://ccco.cuhk.edu.cn/node/553",
+          "https://medpg.cuhk.edu.cn/node/124"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q06",
+        "question": "国际组织与全球治理和中国研究的双主修从哪个学年开始？",
+        "gold_url": "https://ccco.cuhk.edu.cn/node/553",
+        "top3_urls": [
+          "https://ccco.cuhk.edu.cn/node/553",
+          "https://sse-mphil-phd.cuhk.edu.cn/article/304",
+          "https://intladmissions.cuhk.edu.cn/en/page/190"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q07",
+        "question": "数智精英班学生本科阶段读什么主修和副修？班里的海外交流奖学金每人多少？",
+        "gold_url": "https://sse.cuhk.edu.cn/talentscheme/EliteClassinMathematicsandAl",
+        "top3_urls": [
+          "https://sse.cuhk.edu.cn/talentscheme/EliteClassinMathematicsandAl",
+          "https://sai.cuhk.edu.cn/page/259",
+          "https://sse.cuhk.edu.cn/talentscheme/excellenceclass"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q08",
+        "question": "理工学院卓越班能申请的一次性海外交流津贴金额是多少？",
+        "gold_url": "https://sse.cuhk.edu.cn/talentscheme/excellenceclass",
+        "top3_urls": [
+          "https://sse.cuhk.edu.cn/talentscheme/excellenceclass",
+          "https://intladmissions.cuhk.edu.cn/en/page/18",
+          "https://sse.cuhk.edu.cn/talentscheme/EliteClassinMathematicsandAl"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q09",
+        "question": "哪所书院于2025年6月成立，主要面向研究生？",
+        "gold_url": "https://duanfamily.cuhk.edu.cn/page/119",
+        "top3_urls": [
+          "https://duanfamily.cuhk.edu.cn/page/119",
+          "https://mscfe.cuhk.edu.cn/",
+          "https://eighth.cuhk.edu.cn/"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q10",
+        "question": "当代中国研究文学硕士的必修课 CTC5010 叫什么名字？",
+        "gold_url": "https://hsspg.cuhk.edu.cn/maccs",
+        "top3_urls": [
+          "https://hsspg.cuhk.edu.cn/maccs",
+          "https://hsspg.cuhk.edu.cn/masi/feeandscholarship",
+          "https://mscfe.cuhk.edu.cn/"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q11",
+        "question": "申请理工学院通信工程授课型硕士，雅思学术类要求多少分，成绩有效期多久？",
+        "gold_url": "https://ssemsc.cuhk.edu.cn/page/94",
+        "top3_urls": [
+          "https://ssemsc.cuhk.edu.cn/page/94",
+          "https://medpg.cuhk.edu.cn/node/124",
+          "https://hsspg.cuhk.edu.cn/masi/feeandscholarship"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q12",
+        "question": "数据科学硕士 2027 年秋季入学第一轮网申什么时候截止？",
+        "gold_url": "https://mscds.cuhk.edu.cn/zh-hans",
+        "top3_urls": [
+          "https://mscds.cuhk.edu.cn/zh-hans",
+          "https://gs.cuhk.edu.cn/article/195",
+          "https://hsspg.cuhk.edu.cn/article/516"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q13",
+        "question": "2027级金融工程硕士项目正常招生的申请截止日是哪天？",
+        "gold_url": "https://mscfe.cuhk.edu.cn/",
+        "top3_urls": [
+          "https://mscfe.cuhk.edu.cn/",
+          "https://registry.cuhk.edu.cn/page/25",
+          "https://medpg.cuhk.edu.cn/node/124"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q14",
+        "question": "2027年学校在澳门的本科保送生招生计划是多少人？",
+        "gold_url": "https://admissions.cuhk.edu.cn/article/2471",
+        "top3_urls": [
+          "https://admissions.cuhk.edu.cn/article/2471",
+          "https://sse.cuhk.edu.cn/talentscheme/EliteClassinMathematicsandAl",
+          "https://sai.cuhk.edu.cn/page/259"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q15",
+        "question": "教务处正门旁的 TA108 自助终端周末可以用吗？",
+        "gold_url": "https://registry.cuhk.edu.cn/page/387",
+        "top3_urls": [
+          "https://registry.cuhk.edu.cn/page/387",
+          "https://itso.cuhk.edu.cn/page/234",
+          "https://registry.cuhk.edu.cn/page/277"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q16",
+        "question": "本科想从原来的学院换到另一个学院读专业，通常几月开放申请？",
+        "gold_url": "https://registry.cuhk.edu.cn/page/25",
+        "top3_urls": [
+          "https://medpg.cuhk.edu.cn/node/117",
+          "https://registry.cuhk.edu.cn/page/25",
+          "https://gs.cuhk.edu.cn/article/306"
+        ],
+        "gold_rank": 2
+      },
+      {
+        "id": "q17",
+        "question": "本科正常修业期间，常规学期最低和最高能修多少学分？",
+        "gold_url": "https://registry.cuhk.edu.cn/page/24",
+        "top3_urls": [
+          "https://registry.cuhk.edu.cn/page/24",
+          "https://gs.cuhk.edu.cn/article/195",
+          "https://hsspg.cuhk.edu.cn/maccs"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q18",
+        "question": "神仙湖边那所2025年设立的新书院，首任院长是谁？",
+        "gold_url": "https://eighth.cuhk.edu.cn/",
+        "top3_urls": [
+          "https://eighth.cuhk.edu.cn/",
+          "https://registry.cuhk.edu.cn/page/277",
+          "https://duanfamily.cuhk.edu.cn/page/119"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q19",
+        "question": "临床医学授课型理学硕士读完整个项目要交多少学费？",
+        "gold_url": "https://medpg.cuhk.edu.cn/node/124",
+        "top3_urls": [
+          "https://medpg.cuhk.edu.cn/node/124",
+          "https://mscds.cuhk.edu.cn/zh-hans/scholarships",
+          "https://medpg.cuhk.edu.cn/node/117"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q20",
+        "question": "从2027年起，研究型临床医学哲学硕士或博士每年学费多少？",
+        "gold_url": "https://medpg.cuhk.edu.cn/node/117",
+        "top3_urls": [
+          "https://medpg.cuhk.edu.cn/node/117",
+          "https://admissions.cuhk.edu.cn/page/798",
+          "https://medpg.cuhk.edu.cn/node/124"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q21",
+        "question": "理工学院研究型硕博 2026–27 学年春季批次开放到哪一天？",
+        "gold_url": "https://sse-mphil-phd.cuhk.edu.cn/article/304",
+        "top3_urls": [
+          "https://sse-mphil-phd.cuhk.edu.cn/article/304",
+          "https://sse.cuhk.edu.cn/talentscheme/excellenceclass",
+          "https://mscds.cuhk.edu.cn/zh-hans"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q22",
+        "question": "申请金融工程理学硕士，能交拼分的 TOEFL MyBest 成绩吗？",
+        "gold_url": "https://mscfe.cuhk.edu.cn/page/37",
+        "top3_urls": [
+          "https://mscfe.cuhk.edu.cn/page/37",
+          "https://gs.cuhk.edu.cn/article/306",
+          "https://ssemsc.cuhk.edu.cn/page/94"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q23",
+        "question": "同声传译文学硕士两学年的学费各是多少？",
+        "gold_url": "https://hsspg.cuhk.edu.cn/masi/feeandscholarship",
+        "top3_urls": [
+          "https://hsspg.cuhk.edu.cn/masi/feeandscholarship",
+          "https://sse.cuhk.edu.cn/talentscheme/excellenceclass",
+          "https://mscds.cuhk.edu.cn/zh-hans/scholarships"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q24",
+        "question": "人文社科学院全球研究方向博士，2027年秋季第一轮申请哪天截止？",
+        "gold_url": "https://hsspg.cuhk.edu.cn/article/516",
+        "top3_urls": [
+          "https://hsspg.cuhk.edu.cn/article/516",
+          "https://registry.cuhk.edu.cn/page/25",
+          "https://medpg.cuhk.edu.cn/node/117"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q25",
+        "question": "港中大深圳的校园账号密码多久过期？",
+        "gold_url": "https://itso.cuhk.edu.cn/page/234",
+        "top3_urls": [
+          "https://itso.cuhk.edu.cn/page/234",
+          "https://sai.cuhk.edu.cn/page/259",
+          "https://gs.cuhk.edu.cn/article/195"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q26",
+        "question": "照适用于2024–25学年以后毕业生的政策，授课型研究生申请更改学位授予日期要交多少行政费？",
+        "gold_url": "https://gs.cuhk.edu.cn/article/306",
+        "top3_urls": [
+          "https://gs.cuhk.edu.cn/article/306",
+          "https://gs.cuhk.edu.cn/article/195",
+          "https://registry.cuhk.edu.cn/page/342"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q27",
+        "question": "2026年入学数据科学理学硕士的学费多少？",
+        "gold_url": "https://mscds.cuhk.edu.cn/zh-hans/scholarships",
+        "top3_urls": [
+          "https://mscds.cuhk.edu.cn/zh-hans/scholarships",
+          "https://medpg.cuhk.edu.cn/node/124",
+          "https://mscds.cuhk.edu.cn/zh-hans"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q28",
+        "question": "2027年国际本科申请走最晚一轮，合格的英语成绩最迟什么时候交？",
+        "gold_url": "https://intladmissions.cuhk.edu.cn/en/page/190",
+        "top3_urls": [
+          "https://intladmissions.cuhk.edu.cn/en/page/190",
+          "https://intladmissions.cuhk.edu.cn/en/page/54",
+          "https://mscfe.cuhk.edu.cn/"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q29",
+        "question": "国际本科申请音乐学院，入学奖学金的两档每年有多少钱？",
+        "gold_url": "https://intladmissions.cuhk.edu.cn/en/page/18",
+        "top3_urls": [
+          "https://intladmissions.cuhk.edu.cn/en/page/18",
+          "https://hsspg.cuhk.edu.cn/masi/feeandscholarship",
+          "https://intladmissions.cuhk.edu.cn/en/page/54"
+        ],
+        "gold_rank": 1
+      },
+      {
+        "id": "q30",
+        "question": "2026年研究生通过学工系统申请 CUHK 毕业证明信，每份申请费多少？",
+        "gold_url": "https://gs.cuhk.edu.cn/article/239",
+        "top3_urls": [
+          "https://gs.cuhk.edu.cn/article/239",
+          "https://medpg.cuhk.edu.cn/node/124",
+          "https://registry.cuhk.edu.cn/page/342"
+        ],
+        "gold_rank": 1
+      }
+    ]
+  },
+  "main_index": {
+    "last_document_update_date": "2026-12-02",
+    "timezone": "Asia/Shanghai",
+    "scope": "完整主索引的构建统计。下列每个主机名对应已处理文档数和已写入的文本片段数。试点检索的命中率仅适用于上方的 36 页。",
+    "processed_documents": 29261,
+    "distinct_hostnames": 46,
+    "text_chunks": 63727,
+    "by_hostname": {
+      "admissions.cuhk.edu.cn": {
+        "documents": 442,
+        "chunks": 1033
+      },
+      "alumni.cuhk.edu.cn": {
+        "documents": 105,
+        "chunks": 286
+      },
+      "career.cuhk.edu.cn": {
+        "documents": 2840,
+        "chunks": 6443
+      },
+      "ccco.cuhk.edu.cn": {
+        "documents": 505,
+        "chunks": 570
+      },
+      "diligentia.cuhk.edu.cn": {
+        "documents": 594,
+        "chunks": 1230
+      },
+      "duanfamily.cuhk.edu.cn": {
+        "documents": 140,
+        "chunks": 243
+      },
+      "eamo.cuhk.edu.cn": {
+        "documents": 172,
+        "chunks": 255
+      },
+      "eighth.cuhk.edu.cn": {
+        "documents": 52,
+        "chunks": 67
+      },
+      "foundation.cuhk.edu.cn": {
+        "documents": 145,
+        "chunks": 220
+      },
+      "ge.cuhk.edu.cn": {
+        "documents": 52,
+        "chunks": 69
+      },
+      "gs.cuhk.edu.cn": {
+        "documents": 136,
+        "chunks": 290
+      },
+      "harmonia.cuhk.edu.cn": {
+        "documents": 982,
+        "chunks": 1907
+      },
+      "hss.cuhk.edu.cn": {
+        "documents": 1153,
+        "chunks": 2710
+      },
+      "hsspg.cuhk.edu.cn": {
+        "documents": 211,
+        "chunks": 410
+      },
+      "intladmissions.cuhk.edu.cn": {
+        "documents": 381,
+        "chunks": 461
+      },
+      "itso.cuhk.edu.cn": {
+        "documents": 102,
+        "chunks": 280
+      },
+      "lhs.cuhk.edu.cn": {
+        "documents": 221,
+        "chunks": 520
+      },
+      "library.cuhk.edu.cn": {
+        "documents": 372,
+        "chunks": 531
+      },
+      "ling.cuhk.edu.cn": {
+        "documents": 231,
+        "chunks": 409
+      },
+      "med.cuhk.edu.cn": {
+        "documents": 1447,
+        "chunks": 3536
+      },
+      "medpg.cuhk.edu.cn": {
+        "documents": 81,
+        "chunks": 126
+      },
+      "minerva.cuhk.edu.cn": {
+        "documents": 195,
+        "chunks": 304
+      },
+      "mscds.cuhk.edu.cn": {
+        "documents": 117,
+        "chunks": 278
+      },
+      "mscfe.cuhk.edu.cn": {
+        "documents": 136,
+        "chunks": 219
+      },
+      "muse.cuhk.edu.cn": {
+        "documents": 419,
+        "chunks": 867
+      },
+      "music.cuhk.edu.cn": {
+        "documents": 694,
+        "chunks": 1544
+      },
+      "oal.cuhk.edu.cn": {
+        "documents": 1253,
+        "chunks": 1760
+      },
+      "osa.cuhk.edu.cn": {
+        "documents": 642,
+        "chunks": 1287
+      },
+      "peu.cuhk.edu.cn": {
+        "documents": 446,
+        "chunks": 676
+      },
+      "registry.cuhk.edu.cn": {
+        "documents": 312,
+        "chunks": 484
+      },
+      "sai.cuhk.edu.cn": {
+        "documents": 121,
+        "chunks": 302
+      },
+      "sds.cuhk.edu.cn": {
+        "documents": 1115,
+        "chunks": 3210
+      },
+      "sfi.cuhk.edu.cn": {
+        "documents": 1974,
+        "chunks": 4257
+      },
+      "shaw.cuhk.edu.cn": {
+        "documents": 775,
+        "chunks": 924
+      },
+      "shcc.cuhk.edu.cn": {
+        "documents": 41,
+        "chunks": 61
+      },
+      "side.cuhk.edu.cn": {
+        "documents": 332,
+        "chunks": 810
+      },
+      "sme.cuhk.edu.cn": {
+        "documents": 2643,
+        "chunks": 5495
+      },
+      "spp.cuhk.edu.cn": {
+        "documents": 78,
+        "chunks": 190
+      },
+      "sse-mphil-phd.cuhk.edu.cn": {
+        "documents": 147,
+        "chunks": 235
+      },
+      "sse.cuhk.edu.cn": {
+        "documents": 1527,
+        "chunks": 4262
+      },
+      "ssemsc.cuhk.edu.cn": {
+        "documents": 84,
+        "chunks": 205
+      },
+      "uac.cuhk.edu.cn": {
+        "documents": 337,
+        "chunks": 443
+      },
+      "www.cuhk.edu.cn": {
+        "documents": 3137,
+        "chunks": 6829
+      },
+      "www.cuhk.edu.hk": {
+        "documents": 110,
+        "chunks": 172
+      },
+      "www.qiia.org": {
+        "documents": 1496,
+        "chunks": 6062
+      },
+      "www.sribd.cn": {
+        "documents": 766,
+        "chunks": 1255
+      }
+    }
+  }
+}
