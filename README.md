@@ -4,8 +4,19 @@ CUSZ-GPT 帮助香港中文大学（深圳）的学生用两种方式了解校�
 
 **[体验校园问答](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa)**　·　**[探索知识图谱](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)**　·　[问答演示短片](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/campus-demo.mp4)　·　[English](#english)
 
-<a href="https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa"><img src="docs/competition/assets/readme-preview.png" width="350" alt="校园问答：学习室预约问题、模型回答和图书馆的两份原文"></a>
-<a href="https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph"><img src="docs/competition/assets/graph-preview.png" width="350" alt="知识图谱：从丘成桐班探索两项主修及它们与两所大学的关系"></a>
+## 系统实拍 · Screenshots
+
+**校园问答 · Campus Q&A**
+
+学生在原系统中一次问了三个预约条件。工作台在同一条回答里给出校园账户、至少两人和可提前七天，并列出参考条目。[图书馆预约页](https://library.cuhk.edu.cn/zh-hans/study-room-reservation) · [学习室使用规则](https://library.cuhk.edu.cn/zh-hans/study-room-regulations)
+
+![原系统问答工作台的真实记录：学生询问学习室预约条件，系统回答并列出参考条目。](docs/competition/screenshots/campus-qa.png)
+
+**知识图谱 · Knowledge Graph**
+
+在原系统的 LightRAG 图谱浏览器中选中「丘成桐班」，一跳视图显示 21 个节点和 24 条关系。图上能看到「数学科学」和「中大合作办公室」等相邻实体，右侧列出所选节点的属性与邻接关系。[在公开演示中探索丘成桐班](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)
+
+![原系统图谱实拍：丘成桐班与周围实体的连线及关系标签，右侧可见节点详情。](docs/competition/screenshots/campus-graph.png)
 
 ## 快速体验
 
