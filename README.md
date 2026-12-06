@@ -1,79 +1,86 @@
 # CUSZ-GPT · 校园问答与知识图谱
 
-CUSZ-GPT 帮助香港中文大学（深圳）的学生用两种方式了解校园。有具体问题，可以在**校园问答**里查清办事条件和规则。对某个项目或书院感兴趣，可以在**知识图谱**里从一个名字出发，逐步探索相关的专业、机构和活动。两种方式都能回到校方原文核对。
+**[打开作品](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) · [原系统截图](#original-screenshots) · [English](#english)**
 
-**[体验校园问答](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa)**　·　**[探索知识图谱](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)**　·　[问答演示短片](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/campus-demo.mp4)　·　[English](#english)
+在香港中文大学（深圳），查第二学期哪天开学要找教务处校历，了解一位老师的研究方向要找学院主页，判断某个研究生项目是否适合自己，还要翻课程介绍。CUSZ-GPT 把这些分散的公开资料做成了两个可以一起使用的工具。
 
-## 系统实拍 · Screenshots
+- **校园问答**适合已经有具体问题的学生。用中文提问，系统查找相关网页片段，组织回答，并列出可核对的出处。
+- **知识图谱**适合还在探索的学生。从「计算社会科学」这样的学科名称出发，可以查看相关学院、数据科学、机器学习等相邻节点，再沿感兴趣的关系向下探索。
 
-**校园问答 · Campus Q&A**
+### 数据来自哪里
 
-三个本科生想约图书馆学习室。在网站输入这个问题，回答会同时列出本科生、交换生和其他读者的时长限制。截图中，本机阅读模型标出了「2 小时」。[学习室使用规则](https://library.cuhk.edu.cn/zh-hans/study-room-regulations) · [查看原系统问答记录](docs/competition/screenshots/campus-qa.png)
+主索引使用 **2026 年 11 月 24 日**采集的公开网页，覆盖 **46 个主机名**。其中 43 个来自港中大（深圳）的大学、学院、书院和服务部门。其余三个是香港中文大学主站、前海国际事务研究院和深圳市大数据研究院。以下是实际收录的来源。
 
-![网站实际运行画面，显示新输入的问题、学习室时长、校方出处及本机模型标出的片段。](docs/competition/screenshots/online-qa.png)
+| 来源 | 收录内容举例 | 官网 |
+| --- | --- | --- |
+| 大学与学院 | 学校公告、师资、研究方向、硕博项目。人文社科学院主站收录 1,153 份文档，其研究生项目站另有 211 份。 | [大学官网](https://www.cuhk.edu.cn/zh-hans) · [人文社科学院](https://hss.cuhk.edu.cn/) · [HSS 研究生项目](https://hsspg.cuhk.edu.cn/) · [数据科学学院](https://sds.cuhk.edu.cn/) |
+| 教务与校园服务 | 学年校历、成绩单办理、图书馆空间及预约规定。 | [教务处](https://registry.cuhk.edu.cn/) · [图书馆](https://library.cuhk.edu.cn/zh-hans) |
+| 其他大学与研究机构官网 | 大学信息、研究团队、科研项目及学术活动。 | [香港中文大学](https://www.cuhk.edu.hk/) · [前海国际事务研究院](https://www.qiia.org/zh-hans) · [深圳市大数据研究院](https://www.sribd.cn/) |
 
-**知识图谱 · Knowledge Graph**
+### 网页怎样变成答案和图谱
 
-从「丘成桐班」出发，可以沿「人工智能」或「数学科学」探索两所大学各自开设的主修。图中的相邻实体可点击，关系面板给出学院的原文出处。[在网站中探索](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph) · [查看原系统 LightRAG 图谱](docs/competition/screenshots/campus-graph.png)
+1. **采集与去重。** 爬虫提取网页标题和正文，并记录网址与抓取时间。入库时清理网址片段和跟踪参数，同一网址有多个日期版本时保留较新的一份。标题和正文完全相同的页面合为一份文档，所有来源网址仍可追溯。34,281 个来源网址最终整理为 **29,261 份文档**。
+2. **切分与检索。** 系统把长文递归切成有重叠的段落，目标长度为 750 个 token，相邻段重叠 80 个 token。BGE-M3 将 **63,727 个文本片段**编码为 1,024 维向量，让不同措辞的问题也能找到意思相近的原文。
+3. **构建图谱。** LightRAG 使用 Qwen3.6-35B-A3B 抽取人物、机构、项目及其关系。入库时统一校名别称，并用校历标题区分不同学年的「第二学期」。主图谱有 **40 万余个节点和 63 万余条关系**。
+4. **回答与溯源。** 提问时，系统结合文本检索和图谱中的相关实体与关系，取回支持答案的网页片段。模型依据原文回答，来源表把引用编号映射回网页。实测中，旧新闻曾让系统报出过时的教师职称。查询现任职务时，可以用引用里的信息与学院最新教师页核对。[文档处理代码](campus_rag/documents.py) · [索引与查询代码](campus_rag/pipeline.py)
 
-![网站实际图谱，中心为丘成桐班，周围展示双主修、所属院校等相邻实体，下方附关系与出处。](docs/competition/screenshots/online-graph.png)
+### 在线体验与验证
 
-### 更多校园问答 · Campus questions
+下方截图来自运行主索引的原系统。公开网站把问答和图谱放在同一页，打开即可使用。**浏览器版**用 46 个校方网页整理出的 93 段资料回答中文问题，可选的本机阅读模型首次下载约 28 MB。图谱开放了 36 页试点的全部 337 个节点和 384 条关系，每条关系附出处，其中 30 条另行对照原文整理。[在线提问](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [探索图谱](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)
 
-**52 人的社团分享会，哪间培训室坐得下？** 图书馆 209 室有 60 个座位，309 室有 40 个。回答还找到另一份预约规则，说明学生团体可以请老师代订，或至少提前三天交表。[现场提问](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [培训教室](https://library.cuhk.edu.cn/zh-hans/training-room) · [预约规则](https://library.cuhk.edu.cn/zh-hans/training-room-regulations)
+我们在同一套 36 页试点资料上用 30 道题检查来源检索。29 题的预期网页排在第一，30 题均排在前三。这项测试衡量找回正确网页的能力，生成答案的准确性仍需逐项对照原文。[逐题结果与 46 个主机名的统计](docs/competition/evaluation.json) · [AI 协作日志](docs/competition/AI_COLLABORATION.md)
 
-<img src="docs/competition/screenshots/qa-training-room.png" width="500" alt="为 52 人活动选出 209 室，房间容量与团体预约办法分别附有图书馆出处。">
+<a id="original-screenshots"></a>
 
-**两个学年的第二学期分别哪天开学？** 2025–26 学年的答案是 2026 年 1 月 5 日。2026–27 学年的答案是 2027 年 1 月 11 日，后一份校历标为暂定。两条答句各自链接到对应学年的原文。[2025–26 校历](https://registry.cuhk.edu.cn/page/250) · [2026–27 暂定校历](https://registry.cuhk.edu.cn/page/277)
+## 原系统截图 · Original system screenshots
 
-<img src="docs/competition/screenshots/qa-calendar-comparison.png" width="500" alt="对照两个学年第二学期的开课日期，每个日期下都有对应的教务处校历。">
+**人文社科学院院长问答 · Looking up the HSS dean**　[学院领导 / School leadership](https://hss.cuhk.edu.cn/page/840)
 
-### 更多图谱节点 · Graph nodes
+![原生工作台中关于 HSS 院长的实际提问、回答和来源。Original Q&A workspace showing the question, answer and sources for the HSS dean.](docs/competition/screenshots/hss-dean.png)
 
-**永平书院面向哪些学生？** 从「永平书院」选中「研究生」，图谱会标出两者的关系。旁边的「全人培养」是另一个可继续探索的节点。[打开永平书院节点](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph/%E6%B0%B8%E5%B9%B3%E4%B9%A6%E9%99%A2) · [书院简介](https://duanfamily.cuhk.edu.cn/page/119)
+**计算社会科学节点 · Computational social science in the graph**
 
-<img src="docs/competition/screenshots/graph-yongping-college.png" width="660" alt="永平书院连接研究生、全人培养等实体，当前高亮的关系是核心学生群体。">
+![原生图谱中实际选中的计算社会科学节点及其与人文社科学院、机器学习等实体的关系。Original graph workspace showing computational social science and its connections to HSS and machine learning.](docs/competition/screenshots/hss-computational-social-science.png)
 
-**正式成绩单可以在哪里打印？** 「自助打印终端」连接了可打印的文件和设备位置。选中「教务处正门旁」，下方就能打开教务处的办理指南。[打开自助打印终端节点](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph/%E8%87%AA%E5%8A%A9%E6%89%93%E5%8D%B0%E7%BB%88%E7%AB%AF) · [正式成绩单申请指南](https://registry.cuhk.edu.cn/page/387)
-
-<img src="docs/competition/screenshots/graph-transcript-terminal.png" width="660" alt="自助打印终端连接正式成绩单、毕业证明信和两个地点，高亮教务处正门旁的位置关系。">
-
-## 快速体验
-
-打开网站即可操作，无需登录或安装。
-
-| 入口 | 可以怎样用 |
-| --- | --- |
-| **校园问答** | 输入「我们两个本科生去图书馆小组学习室，一次能约多久？」或自己换个问法。回答会附上学习室规则。还可以让本机阅读模型在第一条依据里标出相关片段。 |
-| **知识图谱** | 从「丘成桐班」点进「人工智能」，再看哪所大学开设这项主修。也可以搜索实体名称，沿相邻节点继续探索，查看每条关系的校方出处。[学院项目介绍](https://sai.cuhk.edu.cn/page/259) |
-
-想自己找资料，还可以打开「动手检索」，输入「成绩单」搜索收录的网页，或选一道试点题查看来源排名。
-
-## 数据与实现
-
-- **问答**使用 BGE-M3 检索相关网页片段，结合 LightRAG 找到的实体和关系生成带出处的回答。线上版在浏览器内检索由 46 个校方网页整理出的 93 段资料，按提问提取有依据的答句，资料不足时提示缺口。可选的中文 ALBERT 阅读模型在本机标出相关片段，首次使用约下载 28 MB。
-- **图谱**将大学、项目、专业等实体表示为节点，将资料中能够核对的关系连成边。36 页资料的已验证试点图谱包含 **337 个节点、384 条边**。线上版支持搜索全部试点实体。30 条关系另经原文核对，其余关系显示模型抽取标记，每条都附出处。
-- 主索引共收录 **29,261 份网页文档**。单独在 36 页资料上测试 30 道来源检索题，29 题的预期网页排在第一，全部 30 题都能在前三项中找到预期网页。[逐题检索结果](docs/competition/evaluation.json) · [AI 协作日志](docs/competition/AI_COLLABORATION.md)
+<a id="english"></a>
 
 ## English
 
-**CUSZ-GPT** gives students at The Chinese University of Hong Kong, Shenzhen two ways to explore campus information. Use **Campus Q&A** to answer a practical question, or use the **Knowledge Graph** to follow connections between programmes, majors and institutions. Both lead back to the university pages that support what you see.
+**[Open CUSZ-GPT](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) · [Original system screenshots](#original-screenshots)**
 
-| Try it | What to explore |
-| --- | --- |
-| [Campus Q&A](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) | Type a new question in Chinese, such as “两个本科生能约几小时的小组学习室？” (How long can two undergraduates book a study room?). Check the cited library rules or use the optional on-device reader to highlight a relevant span. |
-| [Knowledge Graph](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph) | Start at 丘成桐班 and select 人工智能 (Artificial Intelligence) or 数学科学 (Mathematical Sciences). Follow each major to the university that offers it, then open the source for that relationship. |
+At The Chinese University of Hong Kong, Shenzhen, the Registry publishes semester dates, schools maintain faculty profiles, and graduate programmes describe their courses on separate sites. CUSZ-GPT brings these public pages together in two tools students can use side by side.
 
-The screenshots show how to choose a room for 52 participants, compare two academic calendars, explore Yongping College, and locate a self-service transcript printer. [Q&A screenshots](#更多校园问答--campus-questions) · [Graph screenshots](#更多图谱节点--graph-nodes)
+- **Campus Q&A** is for students who have a specific question. Ask in Chinese to retrieve relevant passages, read an answer, and check the pages behind it.
+- **The Knowledge Graph** is for students exploring a topic. Start with *computational social science*, for example, to find neighbouring nodes such as schools, data science and machine learning, then follow a connection that interests you.
 
-The full Q&A system uses BGE-M3 and LightRAG. The public site answers new questions against 93 passages from 46 university pages in the browser. An optional Chinese ALBERT reader runs locally and downloads about 28 MB on first use. The graph includes all 337 entities and 384 relationships from the 36-page pilot. Each relationship links to its source, and the interface distinguishes the 30 reviewed relationships. The main index contains 29,261 web documents. In a separate 30-question retrieval pilot, the expected source ranked first for 29 questions and in the top three for all 30. [Evaluation results](docs/competition/evaluation.json)
+### Data sources
+
+The main index uses public pages collected on **24 November 2026** from **46 hostnames**. Of these, 43 belong to the university, its schools, residential colleges and service offices in Shenzhen. The other three are the CUHK main site in Hong Kong and the two research institutes listed below.
+
+| Source | Examples of indexed material | Official sites |
+| --- | --- | --- |
+| University and schools | Announcements, faculty profiles, research interests and postgraduate programmes. The School of Humanities and Social Science (HSS) accounts for 1,153 documents on its main site and a further 211 on its postgraduate site. | [University](https://www.cuhk.edu.cn/zh-hans) · [HSS](https://hss.cuhk.edu.cn/) · [HSS postgraduate programmes](https://hsspg.cuhk.edu.cn/) · [School of Data Science](https://sds.cuhk.edu.cn/) |
+| Registry and campus services | Academic calendars, transcript procedures, library spaces and booking rules. | [Registry](https://registry.cuhk.edu.cn/) · [Library](https://library.cuhk.edu.cn/zh-hans) |
+| Other university and research institute sites | University information, research teams, projects and academic events. | [CUHK](https://www.cuhk.edu.hk/) · [Institute for International Affairs, Qianhai](https://www.qiia.org/zh-hans) · [Shenzhen Research Institute of Big Data](https://www.sribd.cn/) |
+
+### From a web page to an answer or a graph node
+
+1. **Collect and deduplicate.** The crawler extracts each page’s title and body and records its URL and capture time. During indexing, the system strips URL fragments and tracking parameters and keeps the newer dated version of a page. Pages with identical titles and text share a document, with every source URL retained. This produced **29,261 documents** from 34,281 source URLs.
+2. **Split and retrieve.** Long documents are split recursively into passages with a target of 750 tokens and an overlap of 80 tokens. BGE-M3 encodes the **63,727 passages** as 1,024-dimensional vectors, so questions can retrieve relevant text even when the wording differs.
+3. **Build the graph.** LightRAG uses Qwen3.6-35B-A3B to extract people, organisations, programmes and their relationships. Indexing rules reconcile university aliases and use calendar titles to keep the *second semester* in different academic years distinct. The main graph contains **over 400,000 nodes and 630,000 relationships**.
+4. **Answer with sources.** At query time, the system combines passage retrieval with related graph entities and relationships. The model answers from the retrieved text, and a source map resolves citations to the original pages. In testing, an older news article led to an outdated faculty title. For current appointments, readers can compare the cited information with the school’s latest faculty page. [Document processing](campus_rag/documents.py) · [Indexing and queries](campus_rag/pipeline.py)
+
+### Online edition and evaluation
+
+The screenshots above come from the original system running the main index. The public site offers Q&A and the graph on the same page. The **browser edition** answers Chinese questions using 93 passages from 46 university pages. An optional on-device reader downloads about 28 MB on first use. The graph contains all 337 nodes and 384 relationships from a 36-page pilot. Each relationship links to its source, and 30 were separately reviewed against the original pages. [Ask a question](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [Explore the graph](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)
+
+We tested source retrieval with 30 questions on the same 36-page pilot. The expected page ranked first for 29 questions and in the top three for all 30. This measures retrieval of the expected source. The accuracy of generated answers requires a separate check against the cited text. [Per-question results and counts by hostname](docs/competition/evaluation.json) · [AI collaboration log](docs/competition/AI_COLLABORATION.md)
 
 ## 本地运行 · Run locally
 
-下载并解压仓库即可本地运行。运行下方命令后，打开 `http://localhost:8000/competition/` 即可体验含模型精读的问答和图谱。若要复现原项目的生成式问答，可用附带的四条图书馆资料建立一个小索引。[模型配置与运行命令](docs/competition/README.md#reproduce)
+从仓库根目录运行下列命令，打开 `http://localhost:8000/competition/` 即可使用浏览器版。要复现原项目的生成式问答，可使用仓库提供的四份图书馆资料节选建立小索引。[模型配置与复现步骤](docs/competition/README.md#reproduce)
 
-From the repository root, serve the site locally and open `http://localhost:8000/competition/`. The browser reader and graph assets are included. To reproduce the original generative pipeline, index the four library excerpts using the setup guide. [Model-backed quick start](docs/competition/README.md#reproduce)
-
+From the repository root, run the command below and open `http://localhost:8000/competition/` to use the browser edition. To reproduce the original generative Q&A pipeline, build a small index with the four library excerpts included in the repository. [Model setup and reproduction steps](docs/competition/README.md#reproduce)
 
 ```bash
 python3 -m http.server 8000 --directory docs
