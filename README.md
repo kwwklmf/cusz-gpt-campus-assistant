@@ -32,6 +32,13 @@
 
 我们在收录了 36 个网页的试点索引上用 30 道题检查来源检索。29 题的预期网页排在第一，30 题均排在前三。这项测试衡量找回正确网页的能力，生成答案的准确性仍需逐项对照原文。开发期间，团队使用 OpenAI Codex 对比模型、调试实体合并规则，并测试索引的分批保存和断点恢复。[逐题结果与 46 个主机名的统计](docs/competition/evaluation.json)
 
+### 真实用户反馈与改进
+
+| 试用者 | 遇到的问题 | 团队的改进与核验 |
+| --- | --- | --- |
+| 匿名用户 1 | 查孙若愚时，发现同一位老师因称呼不同出现在多个节点中。 | 我们回查了每个称呼对应的原文，发现一篇经管学院专访中的“孙教授”实际指孙聪。团队调整了图谱构建流程：对已核实的别名统一名称，并同步更新关系指向。孙若愚个案已完成原文核查，节点合并结果仍待验证。 |
+| 匿名用户 2 | 搜索 SRIBD 时，图上看不到它和院长罗智泉的连线。 | 原有的院长关系挂在“深圳市大数据研究院”全名下。我们统一了机构全名和缩写，让问答检索也能识别 SRIBD，并用研究院管理团队页面核对了院长关系。修复后，我们分别用图谱和问答复查了结果。 |
+
 <a id="original-screenshots"></a>
 
 ### 原系统截图
@@ -109,6 +116,13 @@ The main index uses public pages collected on **24 November 2026** from **46 hos
 Connect to the CUHK-Shenzhen campus network and open the original system. Choose **检索** (Retrieval) to ask a question, or **知识图谱** (Knowledge Graph) to search for a node and explore its neighbours. The screenshots below come from this system running the main index.
 
 We tested source retrieval with 30 questions on a pilot index of 36 web pages. The expected page ranked first for 29 questions and in the top three for all 30. This measures retrieval of the expected source. The accuracy of generated answers requires a separate check against the cited text. During development, the team used OpenAI Codex to compare models, debug entity resolution and test batch writes and recovery after interruptions. [Per-question results and counts by hostname](docs/competition/evaluation.json)
+
+### User feedback and improvements
+
+| Tester | What they found | What we changed and checked |
+| --- | --- | --- |
+| Anonymous tester 1 | When looking up Sun Ruoyu (孙若愚), the tester found several nodes for the same professor under different forms of his name. | We traced each name to its source. In one business school interview, “Professor Sun” referred to Sun Cong (孙聪). We updated graph construction so that verified aliases share a name and their relationships point to the same node. We completed the source review for Sun Ruoyu. The resulting node merge still needs verification. |
+| Anonymous tester 2 | Searching for SRIBD showed no connection to its director, Luo Zhiquan (罗智泉). | The director relationship was attached to the institute’s full Chinese name, 深圳市大数据研究院. We unified the full name and acronym, added acronym recognition to Q&A retrieval, and checked the director relationship against the institute’s leadership page. We then tested the result in both the graph and Q&A. |
 
 <a id="english-screenshots"></a>
 
