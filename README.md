@@ -1,3 +1,5 @@
+<a id="chinese"></a>
+
 # CUSZ-GPT · 校园问答与知识图谱
 
 **[打开作品](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) · [原系统截图](#original-screenshots) · [English](#english)**
@@ -32,21 +34,49 @@
 
 <a id="original-screenshots"></a>
 
-## 原系统截图 · Original system screenshots
+### 原系统截图
 
-**人文社科学院院长问答 · Looking up the HSS dean**　[学院领导 / School leadership](https://hss.cuhk.edu.cn/page/840)
+#### 校园问答
 
-![原生工作台中关于 HSS 院长的实际提问、回答和来源。Original Q&A workspace showing the question, answer and sources for the HSS dean.](docs/competition/screenshots/hss-dean.png)
+**HSS 的现任院长是谁？**　系统查到学院领导页，回答为唐文方教授。 [学院领导](https://hss.cuhk.edu.cn/page/840)
 
-**计算社会科学节点 · Computational social science in the graph**
+![HSS 的现任院长是谁？ 系统查到学院领导页，回答为唐文方教授。](docs/competition/screenshots/hss-dean.png)
 
-![原生图谱中实际选中的计算社会科学节点及其与人文社科学院、机器学习等实体的关系。Original graph workspace showing computational social science and its connections to HSS and machine learning.](docs/competition/screenshots/hss-computational-social-science.png)
+**哪些学生可以在同声传译实验室练习，能练什么？**　翻译专业的本科生和研究生可以在这里练习口译和同声传译。 [同声传译实验室](https://hss.cuhk.edu.cn/article/522)
+
+![哪些学生可以在同声传译实验室练习，能练什么？ 翻译专业的本科生和研究生可以在这里练习口译和同声传译。](docs/competition/screenshots/hss-interpreting-lab.png)
+
+**本科毕业生周末返校，去哪里打印正式成绩单？**　教务处正门旁的自助终端全天开放，周末和法定节假日也可使用。 [毕业生正式成绩单申请指南](https://registry.cuhk.edu.cn/page/387)
+
+![本科毕业生周末返校，去哪里打印正式成绩单？ 教务处正门旁的自助终端全天开放，周末和法定节假日也可使用。](docs/competition/screenshots/registry-transcript-hours.png)
+
+#### 知识图谱
+
+**计算社会科学**　相邻节点包括人文社科学院、机器学习和大数据。
+
+![计算社会科学 相邻节点包括人文社科学院、机器学习和大数据。](docs/competition/screenshots/hss-computational-social-science.png)
+
+**计算机视觉**　图谱连接到吴保元等研究人员，也显示相关学院。 [吴保元教师主页](https://sai.cuhk.edu.cn/zh-hans/teacher/121)
+
+![计算机视觉 图谱连接到吴保元等研究人员，也显示相关学院。](docs/competition/screenshots/research-computer-vision.png)
+
+**自助打印终端**　从这台设备可以找到教务处、正式成绩单和排名证明。
+
+![自助打印终端 从这台设备可以找到教务处、正式成绩单和排名证明。](docs/competition/screenshots/registry-self-service-terminal.png)
+
+### 本地运行
+
+从仓库根目录运行下列命令，打开 `http://localhost:8000/competition/` 即可使用浏览器版。要复现原项目的生成式问答，可使用仓库提供的四份图书馆资料节选建立小索引。[模型配置与复现步骤](docs/competition/README.md#reproduce)
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
 
 <a id="english"></a>
 
 ## English
 
-**[Open CUSZ-GPT](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) · [Original system screenshots](#original-screenshots)**
+**[Open CUSZ-GPT](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/) · [Original system screenshots](#english-screenshots) · [中文](#chinese)**
 
 At The Chinese University of Hong Kong, Shenzhen, the Registry publishes semester dates, schools maintain faculty profiles, and graduate programmes describe their courses on separate sites. CUSZ-GPT brings these public pages together in two tools students can use side by side.
 
@@ -72,13 +102,43 @@ The main index uses public pages collected on **24 November 2026** from **46 hos
 
 ### Online edition and evaluation
 
-The screenshots above come from the original system running the main index. The public site offers Q&A and the graph on the same page. The **browser edition** answers Chinese questions using 93 passages from 46 university pages. An optional on-device reader downloads about 28 MB on first use. The graph contains all 337 nodes and 384 relationships from a 36-page pilot. Each relationship links to its source, and 30 were separately reviewed against the original pages. [Ask a question](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [Explore the graph](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)
+The screenshots below come from the original system running the main index. The public site offers Q&A and the graph on the same page. The **browser edition** answers Chinese questions using 93 passages from 46 university pages. An optional on-device reader downloads about 28 MB on first use. The graph contains all 337 nodes and 384 relationships from a 36-page pilot. Each relationship links to its source, and 30 were separately reviewed against the original pages. [Ask a question](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#qa) · [Explore the graph](https://kwwklmf.github.io/cusz-gpt-campus-assistant/competition/#graph)
 
 We tested source retrieval with 30 questions on the same 36-page pilot. The expected page ranked first for 29 questions and in the top three for all 30. This measures retrieval of the expected source. The accuracy of generated answers requires a separate check against the cited text. [Per-question results and counts by hostname](docs/competition/evaluation.json) · [AI collaboration log](docs/competition/AI_COLLABORATION.md)
 
-## 本地运行 · Run locally
+<a id="english-screenshots"></a>
 
-从仓库根目录运行下列命令，打开 `http://localhost:8000/competition/` 即可使用浏览器版。要复现原项目的生成式问答，可使用仓库提供的四份图书馆资料节选建立小索引。[模型配置与复现步骤](docs/competition/README.md#reproduce)
+### Original system screenshots
+
+#### Campus Q&A
+
+**Who is the dean of HSS?** The answer identifies Professor Wenfang Tang and cites the school’s leadership page. [School leadership](https://hss.cuhk.edu.cn/page/840)
+
+![Who is the dean of HSS? The answer identifies Professor Wenfang Tang and cites the school’s leadership page.](docs/competition/screenshots/hss-dean.png)
+
+**Who can train in the simultaneous interpreting lab, and what can they practise?** Undergraduate and postgraduate translation students can use the lab to practise interpreting, including simultaneous interpreting. [Interpreting lab](https://hss.cuhk.edu.cn/article/522)
+
+![Who can train in the simultaneous interpreting lab, and what can they practise? Undergraduate and postgraduate translation students can use the lab to practise interpreting, including simultaneous interpreting.](docs/competition/screenshots/hss-interpreting-lab.png)
+
+**Where can undergraduate alumni print an official transcript at the weekend?** The self-service terminal beside the Registry’s main entrance is open 24 hours a day, including weekends and public holidays. [Official transcript guide for graduates](https://registry.cuhk.edu.cn/page/387)
+
+![Where can undergraduate alumni print an official transcript at the weekend? The self-service terminal beside the Registry’s main entrance is open 24 hours a day, including weekends and public holidays.](docs/competition/screenshots/registry-transcript-hours.png)
+
+#### Knowledge graph
+
+**Computational social science** Neighbours include HSS, machine learning and big data.
+
+![Computational social science Neighbours include HSS, machine learning and big data.](docs/competition/screenshots/hss-computational-social-science.png)
+
+**Computer vision** The graph connects this field to researchers such as Baoyuan Wu and shows related schools. [Baoyuan Wu’s faculty profile](https://sai.cuhk.edu.cn/zh-hans/teacher/121)
+
+![Computer vision The graph connects this field to researchers such as Baoyuan Wu and shows related schools.](docs/competition/screenshots/research-computer-vision.png)
+
+**Self-service printing terminal** This device connects to the Registry, official transcripts and certificates of class rank.
+
+![Self-service printing terminal This device connects to the Registry, official transcripts and certificates of class rank.](docs/competition/screenshots/registry-self-service-terminal.png)
+
+### Run locally
 
 From the repository root, run the command below and open `http://localhost:8000/competition/` to use the browser edition. To reproduce the original generative Q&A pipeline, build a small index with the four library excerpts included in the repository. [Model setup and reproduction steps](docs/competition/README.md#reproduce)
 
